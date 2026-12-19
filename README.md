@@ -1,5 +1,10 @@
 # YouTube agent skill for Claude
 
+> **Reviewed copy.** This is a private, pinned copy of
+> [pedrambuilds/youtube-agent-skill](https://github.com/pedrambuilds/youtube-agent-skill)
+> at commit `81ff0e0`, taken after a security review. All install steps below
+> point to this copy, so upstream changes only arrive after they are reviewed.
+
 Twelve Claude skills that run your YouTube channel with you. Ask it for a
 video and it writes the entire script, gives you ten titles using thirty
 proven formulas, and makes three thumbnails to test. It also turns every long
@@ -17,7 +22,7 @@ approve them.
 2. Paste in this link and say **install this skill**:
 
    ```
-   https://github.com/pedrambuilds/youtube-agent-skill
+   https://github.com/ciennce/youtube-agent-skill2
    install this skill
    ```
 
@@ -53,7 +58,7 @@ Copy the twelve `skills/yt-*` folders into `~/.claude/skills/`. On a Mac,
 Linux, or Windows with Git Bash:
 
 ```bash
-mkdir -p ~/.claude/skills && d="$(mktemp -d)" && curl -fsSL https://github.com/pedrambuilds/youtube-agent-skill/archive/refs/heads/main.tar.gz | tar -xz -C "$d" && cp -R "$d"/youtube-agent-skill-main/skills/yt-* ~/.claude/skills/ && rm -rf "$d" && ls -d ~/.claude/skills/yt-*
+mkdir -p ~/.claude/skills && d="$(mktemp -d)" && git clone --depth 1 https://github.com/ciennce/youtube-agent-skill2 "$d/repo" && cp -R "$d"/repo/skills/yt-* ~/.claude/skills/ && rm -rf "$d" && ls -d ~/.claude/skills/yt-*
 ```
 
 That lists twelve folders. Then tell the user the skills show up in a
@@ -68,11 +73,11 @@ To remove everything: `rm -rf ~/.claude/skills/yt-* ~/.claude/youtube`
 **As a plugin**, inside Claude Code:
 
 ```
-/plugin install youtube-agent --marketplace pedrambuilds/youtube-agent-skill
+/plugin install youtube-agent --marketplace ciennce/youtube-agent-skill2
 ```
 
 On an older Claude Code: `/plugin marketplace add
-pedrambuilds/youtube-agent-skill`, then `/plugin install
+ciennce/youtube-agent-skill2`, then `/plugin install
 youtube-agent@youtube-agent-skill`.
 
 ## The twelve
